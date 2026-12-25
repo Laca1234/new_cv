@@ -44,6 +44,7 @@ function observeReveals() {
   const targets = document.querySelectorAll(".reveal:not(.is-visible)");
   if (!("IntersectionObserver" in window)) {
     targets.forEach((target) => target.classList.add("is-visible"));
+    document.documentElement.classList.add("motion-ready");
     return;
   }
   const observer = new IntersectionObserver((entries) => {
@@ -55,6 +56,7 @@ function observeReveals() {
     });
   }, { threshold: 0.13, rootMargin: "0px 0px -24px 0px" });
   targets.forEach((target) => observer.observe(target));
+  document.documentElement.classList.add("motion-ready");
 }
 
 function initializeScrollMotion() {
@@ -64,12 +66,16 @@ function initializeScrollMotion() {
 
   function updateScrollMotion() {
     frameRequested = false;
-    if (reduceMotion.matches) return;
-
-    const scrollableDistance = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = scrollableDistance > 0 ? window.scrollY / scrollableDistance : 0;
+    const scrollRoot = document.scrollingElement || document.documentElement;
+    const scrollableDistance = scrollRoot.scrollHeight - window.innerHeight;
+    const progress = scrollableDistance > 0 ? scrollRoot.scrollTop / scrollableDistance : 0;
     scrollProgressBar?.style.setProperty("transform", `scaleX(${Math.min(1, Math.max(0, progress))})`);
-    document.querySelector(".site-header")?.classList.toggle("is-scrolled", window.scrollY > 12);
+    document.querySelector(".site-header")?.classList.toggle("is-scrolled", scrollRoot.scrollTop > 12);
+
+    if (reduceMotion.matches) {
+      driftItems.forEach((item) => item.style.setProperty("--scroll-drift-y", "0px"));
+      return;
+    }
 
     const viewportCenter = window.innerHeight * 0.52;
     driftItems.forEach((item) => {
@@ -105,6 +111,7 @@ function initializePointerMotion() {
 
   document.querySelectorAll(".project-card").forEach((card) => {
     card.addEventListener("pointermove", (event) => {
+      if (reduceMotion.matches) return;
       const bounds = card.getBoundingClientRect();
       const x = event.clientX - bounds.left;
       const y = event.clientY - bounds.top;
@@ -123,6 +130,7 @@ function initializePointerMotion() {
 
   document.querySelectorAll(".header-cta, .button").forEach((button) => {
     button.addEventListener("pointermove", (event) => {
+      if (reduceMotion.matches) return;
       const bounds = button.getBoundingClientRect();
       const x = (event.clientX - bounds.left - bounds.width / 2) / bounds.width;
       const y = (event.clientY - bounds.top - bounds.height / 2) / bounds.height;
@@ -137,6 +145,7 @@ function initializePointerMotion() {
 
   const hero = document.querySelector(".hero");
   hero?.addEventListener("pointermove", (event) => {
+    if (reduceMotion.matches) return;
     const bounds = hero.getBoundingClientRect();
     const offsetX = (event.clientX - bounds.left - bounds.width / 2) * -0.035;
     const offsetY = (event.clientY - bounds.top - bounds.height / 2) * -0.035;
