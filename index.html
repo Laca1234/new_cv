@@ -33,6 +33,7 @@
     <a class="skip-link" href="#main" data-en="Skip to content" data-hu="Ugrás a tartalomra">Skip to content</a>
 
     <header class="site-header">
+      <span class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></span>
       <a class="brand" href="#home" aria-label="Bátai László, home">
         <span class="brand-name">Bátai László</span>
         <span class="brand-role" data-en="Software developer" data-hu="Szoftverfejlesztő">Software developer</span>
@@ -59,9 +60,9 @@
 
     <main id="main">
       <section class="hero page-wrap" id="home" aria-labelledby="hero-title">
-        <div class="hero-copy reveal">
+        <div class="hero-copy reveal reveal--rise">
           <p class="hero-intro" data-en="Computer science · Software development" data-hu="Programtervező informatika · Szoftverfejlesztés">Computer science · Software development</p>
-          <h1 id="hero-title" data-en="I build software with care for the details." data-hu="Odafigyeléssel építek szoftvereket.">I build software with care for the details.</h1>
+            <h1 id="hero-title" data-en="I build software with care for the details." data-hu="Odafigyeléssel építek szoftvereket.">I build software with care for the details.</h1>
           <p class="hero-description" data-en="I’m Bátai László, a software developer with a computer science background, working across web interfaces, Python automation, data, and desktop tools. I like turning a clear idea into something people can use." data-hu="Bátai László vagyok, programtervező informatikai háttérrel rendelkező szoftverfejlesztő. Webes felületekkel, Python automatizálással, adatokkal és asztali eszközökkel foglalkozom. Szeretem a világos ötleteket használható szoftverré formálni.">I’m Bátai László, a software developer with a computer science background, working across web interfaces, Python automation, data, and desktop tools. I like turning a clear idea into something people can use.</p>
           <div class="hero-actions">
             <a class="button button-dark" href="#portfolio" data-en="Explore selected work" data-hu="Válogatott munkáim">Explore selected work</a>
@@ -69,24 +70,24 @@
           </div>
           <p class="availability"><span class="availability-mark" aria-hidden="true"></span><span data-en="Open to internships and junior developer roles" data-hu="Gyakornoki és junior fejlesztői lehetőségekre nyitott">Open to internships and junior developer roles</span></p>
         </div>
-        <figure class="hero-portrait reveal">
+        <figure class="hero-portrait reveal reveal--right">
           <img src="én.jpg" alt="Portrait of Bátai László" fetchpriority="high" />
-          <figcaption data-en="Building, learning, refining." data-hu="Építés, tanulás, finomítás.">Building, learning, refining.</figcaption>
+          <figcaption data-scroll-drift="0.16" data-en="Building, learning, refining." data-hu="Építés, tanulás, finomítás.">Building, learning, refining.</figcaption>
         </figure>
         <div class="hero-rule" aria-hidden="true"><span></span></div>
       </section>
 
       <section class="portfolio page-wrap section-space" id="portfolio" aria-labelledby="portfolio-title">
-        <div class="section-heading reveal">
+        <div class="section-heading reveal reveal--left">
           <div>
             <p class="section-label" data-en="Selected work" data-hu="Válogatott munkák">Selected work</p>
-            <h2 id="portfolio-title" data-en="A few things I’ve built." data-hu="Néhány projektem.">A few things I’ve built.</h2>
+            <h2 id="portfolio-title" data-scroll-drift="0.07" data-en="A few things I’ve built." data-hu="Néhány projektem.">A few things I’ve built.</h2>
           </div>
           <p class="section-intro" data-en="Projects across machine learning, desktop software, interface design, and the small details that make a product easier to use." data-hu="Projektek gépi tanulás, asztali szoftverek, felülettervezés és a használatot megkönnyítő apró részletek köréből.">Projects across machine learning, desktop software, interface design, and the small details that make a product easier to use.</p>
         </div>
         <div class="project-grid">
-          <article class="project-card reveal" id="project-footyai">
-            <div class="project-visual"><img src="assets/footyiq.png" alt="FootyAI football prediction project interface" loading="lazy" /></div>
+          <article class="project-card reveal reveal--rise" id="project-footyai">
+            <div class="project-visual" data-scroll-drift="0.12"><img src="assets/footyiq.png" alt="FootyAI football prediction project interface" loading="lazy" /></div>
             <div class="project-heading"><h3>FootyAI</h3><span class="project-type" data-en="Machine learning" data-hu="Gépi tanulás">Machine learning</span></div>
             <p class="project-description" data-en="A football predictions site with match predictions and full-season simulation backed by historical season data built on machine learning." data-hu="Futball predikciós oldal meccseredmény-becsléssel és teljes szezon szimulációval, historikus adatokra és gépi tanulásra építve.">A football predictions site with match predictions and full-season simulation backed by historical season data built on machine learning.</p>
             <ul class="project-points">
@@ -97,8 +98,8 @@
             <div class="project-stack" aria-label="Technologies"><span>Random Forest</span><span>Machine learning</span><span>Flask</span><span>scikit-learn</span><span>pandas</span><span>JavaScript</span></div>
           </article>
 
-          <article class="project-card reveal" id="project-vericlean">
-            <div class="project-visual"><img src="assets/vericlean.png" alt="VeriClean desktop email verification tool" loading="lazy" /></div>
+          <article class="project-card reveal reveal--rise" id="project-vericlean">
+            <div class="project-visual" data-scroll-drift="-0.1"><img src="assets/vericlean.png" alt="VeriClean desktop email verification tool" loading="lazy" /></div>
             <div class="project-heading"><h3>VeriClean</h3><span class="project-type" data-en="Desktop software" data-hu="Asztali szoftver">Desktop software</span></div>
             <p class="project-description" data-en="A PyQt desktop app for importing large email lists and verifying them through syntax, DNS/MX lookup, and SMTP-level checks." data-hu="PyQt asztali alkalmazás nagy e-mail listák importálásához és ellenőrzéséhez szintaxis-, DNS/MX- és SMTP-szintű vizsgálatokkal.">A PyQt desktop app for importing large email lists and verifying them through syntax, DNS/MX lookup, and SMTP-level checks.</p>
             <ul class="project-points">
@@ -109,8 +110,8 @@
             <div class="project-stack" aria-label="Technologies"><span>Python</span><span>PyQt6</span><span>asyncio</span><span>DNS</span><span>SMTP</span><span>SQLite</span></div>
           </article>
 
-          <article class="project-card reveal" id="project-shards">
-            <div class="project-visual"><img src="assets/shards.png" alt="Shards file sharing interface prototype" loading="lazy" /></div>
+          <article class="project-card reveal reveal--rise" id="project-shards">
+            <div class="project-visual" data-scroll-drift="0.11"><img src="assets/shards.png" alt="Shards file sharing interface prototype" loading="lazy" /></div>
             <div class="project-heading"><h3>Shards</h3><span class="project-type" data-en="Interface prototype" data-hu="Felületi prototípus">Interface prototype</span></div>
             <p class="project-description" data-en="A minimal file-sharing interface with drag-and-drop upload, expiry modes, password state, generated links, and live storage feedback." data-hu="Minimalista fájlmegosztó felület drag-and-drop feltöltéssel, lejárati módokkal, jelszóállapottal, generált linkekkel és tárhely-visszajelzéssel.">A minimal file-sharing interface with drag-and-drop upload, expiry modes, password state, generated links, and live storage feedback.</p>
             <ul class="project-points">
@@ -121,8 +122,8 @@
             <div class="project-stack" aria-label="Technologies"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>UX</span></div>
           </article>
 
-          <article class="project-card reveal" id="project-sentient">
-            <div class="project-visual"><img src="assets/sentient.png" alt="Sentient Design Studio interface generation concept" loading="lazy" /></div>
+          <article class="project-card reveal reveal--rise" id="project-sentient">
+            <div class="project-visual" data-scroll-drift="-0.09"><img src="assets/sentient.png" alt="Sentient Design Studio interface generation concept" loading="lazy" /></div>
             <div class="project-heading"><h3>Sentient Design Studio</h3><span class="project-type" data-en="Product concept" data-hu="Termékkoncepció">Product concept</span></div>
             <p class="project-description" data-en="A React and Tailwind product experience around generating modern responsive interfaces from natural-language prompts." data-hu="React és Tailwind termékélmény modern, reszponzív felületek természetes nyelvű promptokból történő generálásához.">A React and Tailwind product experience around generating modern responsive interfaces from natural-language prompts.</p>
             <ul class="project-points">
@@ -137,23 +138,23 @@
 
       <section class="services section-space" id="services" aria-labelledby="services-title">
         <div class="page-wrap services-layout">
-          <div class="services-heading reveal">
+          <div class="services-heading reveal reveal--left">
             <p class="section-label" data-en="Services" data-hu="Szolgáltatások">Services</p>
-            <h2 id="services-title" data-en="Good work starts with a clear problem." data-hu="A jó munka egy világos problémával kezdődik.">Good work starts with a clear problem.</h2>
+            <h2 id="services-title" data-scroll-drift="0.08" data-en="Good work starts with a clear problem." data-hu="A jó munka egy világos problémával kezdődik.">Good work starts with a clear problem.</h2>
             <p data-en="These are the areas I can contribute to, based on the projects and tools I work with." data-hu="Ezeken a területeken tudok hozzájárulni a munkához az eddigi projektjeim és eszközeim alapján.">These are the areas I can contribute to, based on the projects and tools I work with.</p>
           </div>
           <div class="service-list">
-            <article class="service-row reveal">
+            <article class="service-row reveal reveal--right">
               <h3 data-en="Web interfaces" data-hu="Webes felületek">Web interfaces</h3>
               <p data-en="Responsive frontends built with HTML, CSS, JavaScript, and React, with attention to the details people interact with." data-hu="Reszponzív frontendek HTML, CSS, JavaScript és React használatával, odafigyelve a felhasználói interakciókra.">Responsive frontends built with HTML, CSS, JavaScript, and React, with attention to the details people interact with.</p>
               <span class="service-arrow" aria-hidden="true">↗</span>
             </article>
-            <article class="service-row reveal">
+            <article class="service-row reveal reveal--right">
               <h3 data-en="Data and automation" data-hu="Adat és automatizálás">Data and automation</h3>
               <p data-en="Python tools for working with datasets, repeatable workflows, and machine learning experiments." data-hu="Python eszközök adathalmazokhoz, ismételhető munkafolyamatokhoz és gépi tanulási kísérletekhez.">Python tools for working with datasets, repeatable workflows, and machine learning experiments.</p>
               <span class="service-arrow" aria-hidden="true">↗</span>
             </article>
-            <article class="service-row reveal">
+            <article class="service-row reveal reveal--right">
               <h3 data-en="Desktop tools" data-hu="Asztali eszközök">Desktop tools</h3>
               <p data-en="Practical desktop applications with clear states, useful feedback, and a focus on reliable workflows." data-hu="Gyakorlati asztali alkalmazások átlátható állapotokkal, hasznos visszajelzésekkel és megbízható munkafolyamatokkal.">Practical desktop applications with clear states, useful feedback, and a focus on reliable workflows.</p>
               <span class="service-arrow" aria-hidden="true">↗</span>
@@ -163,10 +164,10 @@
       </section>
 
       <section class="about page-wrap section-space" id="about" aria-labelledby="about-title">
-        <div class="about-intro reveal">
+        <div class="about-intro reveal reveal--left">
           <div>
             <p class="section-label" data-en="About" data-hu="Rólam">About</p>
-            <h2 id="about-title" data-en="Curious by nature. Careful by practice." data-hu="Kíváncsiság a hozzáállásban. Precizitás a munkában.">Curious by nature. Careful by practice.</h2>
+            <h2 id="about-title" data-scroll-drift="0.065" data-en="Curious by nature. Careful by practice." data-hu="Kíváncsiság a hozzáállásban. Precizitás a munkában.">Curious by nature. Careful by practice.</h2>
           </div>
           <div class="about-copy">
             <p data-en="My computer science background includes studies at the University of Pécs. I enjoy projects where interface, logic, and data have to work together, and I’m looking for opportunities to keep learning through real software work." data-hu="A Pécsi Tudományegyetemen folytatott tanulmányaim adják a programtervező informatikai hátteremet. Azokat a projekteket szeretem, ahol a felületnek, a logikának és az adatoknak együtt kell működniük. Olyan lehetőségeket keresek, ahol valódi szoftverfejlesztés közben tanulhatok tovább.">My computer science background includes studies at the University of Pécs. I enjoy projects where interface, logic, and data have to work together, and I’m looking for opportunities to keep learning through real software work.</p>
@@ -175,7 +176,7 @@
         </div>
 
         <div class="about-details">
-          <div class="detail-column reveal">
+          <div class="detail-column reveal reveal--rise">
             <h3 data-en="Education" data-hu="Tanulmányok">Education</h3>
             <article class="detail-entry">
               <p class="detail-date">2022–2026</p>
@@ -186,8 +187,12 @@
               <div><h4>Pécsi Janus Pannonius Gimnázium</h4><p data-en="Secondary education, advanced informatics focus" data-hu="Középiskolai tanulmányok, emelt informatika szakirány">Secondary education, advanced informatics focus</p></div>
             </article>
           </div>
-          <div class="detail-column reveal">
+          <div class="detail-column reveal reveal--rise">
             <h3 data-en="Experience" data-hu="Tapasztalat">Experience</h3>
+            <article class="detail-entry">
+              <p class="detail-date" data-en="Current" data-hu="Jelenleg">Current</p>
+              <div><h4 data-en="University of Pécs · Directorate General for Informatics" data-hu="Pécsi Tudományegyetem · Informatikai Főigazgatóság">University of Pécs · Directorate General for Informatics</h4><p data-en="IT application support" data-hu="IT alkalmazástámogatás">IT application support</p></div>
+            </article>
             <article class="detail-entry">
               <p class="detail-date" data-en="Feb 2026–now" data-hu="2026. febr.–jelenleg">Feb 2026–now</p>
               <div><h4>Charter Informatika Pécs</h4><p data-en="IT support, hardware troubleshooting, website maintenance, software installation, and network maintenance." data-hu="IT támogatás, hardveres hibakeresés, weboldal-karbantartás, szoftvertelepítés és hálózatkarbantartás.">IT support, hardware troubleshooting, website maintenance, software installation, and network maintenance.</p></div>
@@ -207,7 +212,7 @@
           </div>
         </div>
 
-        <div class="toolkit reveal">
+        <div class="toolkit reveal reveal--right">
           <h3 data-en="Tools I work with" data-hu="Eszközök, amelyeket használok">Tools I work with</h3>
           <p>Python · Java · C++ · JavaScript · React · HTML · CSS · PyQt6 · SQL · pandas · scikit-learn · Git · GitHub</p>
         </div>
@@ -215,18 +220,18 @@
 
       <section class="notes section-space" id="blog" aria-labelledby="notes-title">
         <div class="page-wrap notes-layout">
-          <div class="notes-heading reveal">
+          <div class="notes-heading reveal reveal--left">
             <p class="section-label" data-en="Blog" data-hu="Blog">Blog</p>
-            <h2 id="notes-title" data-en="Notes from the work." data-hu="Jegyzetek a munkákról.">Notes from the work.</h2>
+            <h2 id="notes-title" data-scroll-drift="0.08" data-en="Notes from the work." data-hu="Jegyzetek a munkákról.">Notes from the work.</h2>
             <p data-en="A couple of technical threads running through the projects above." data-hu="Néhány technikai téma a fenti projektekből.">A couple of technical threads running through the projects above.</p>
           </div>
           <div class="note-list">
-            <a class="note-row reveal" href="#project-footyai">
+            <a class="note-row reveal reveal--right" href="#project-footyai">
               <span class="note-title" data-en="FootyAI: prediction and season simulation" data-hu="FootyAI: eredménybecslés és szezon szimuláció">FootyAI: prediction and season simulation</span>
               <span class="note-summary" data-en="Historical season data, recency-weighted training, and a cached data pipeline." data-hu="Historikus szezonadatok, frissesség szerint súlyozott tanítás és cache-elt adatfolyamat.">Historical season data, recency-weighted training, and a cached data pipeline.</span>
               <span aria-hidden="true">↗</span>
             </a>
-            <a class="note-row reveal" href="#project-vericlean">
+            <a class="note-row reveal reveal--right" href="#project-vericlean">
               <span class="note-title" data-en="VeriClean: making long checks understandable" data-hu="VeriClean: az elhúzódó ellenőrzések átláthatóvá tétele">VeriClean: making long checks understandable</span>
               <span class="note-summary" data-en="Async verification, concurrency controls, and visible progress in the desktop UI." data-hu="Aszinkron ellenőrzés, konkurenciakezelés és látható folyamatjelzés az asztali felületen.">Async verification, concurrency controls, and visible progress in the desktop UI.</span>
               <span aria-hidden="true">↗</span>
@@ -236,12 +241,12 @@
       </section>
 
       <section class="contact page-wrap section-space" id="contact" aria-labelledby="contact-title">
-        <div class="contact-copy reveal">
+        <div class="contact-copy reveal reveal--left">
           <p class="section-label" data-en="Contact" data-hu="Kapcsolat">Contact</p>
-          <h2 id="contact-title" data-en="Have something in mind?" data-hu="Van egy ötleted?"><span>Have something</span><br />in mind?</h2>
+          <h2 id="contact-title" data-scroll-drift="0.075" data-en="Have something in mind?" data-hu="Van egy ötleted?"><span>Have something</span><br />in mind?</h2>
           <p data-en="I’m open to conversations about internships, junior roles, and projects that fit the work shown here." data-hu="Szívesen beszélgetek gyakornoki és junior lehetőségekről, valamint a bemutatott munkákhoz illő projektekről.">I’m open to conversations about internships, junior roles, and projects that fit the work shown here.</p>
         </div>
-        <div class="contact-details reveal">
+        <div class="contact-details reveal reveal--right">
           <a class="contact-email" href="mailto:lbatai626@gmail.com">lbatai626@gmail.com <span aria-hidden="true">↗</span></a>
           <a class="contact-phone" href="tel:+36308437322">+36 30 843 7322</a>
           <a class="button button-blue" href="mailto:lbatai626@gmail.com" data-en="Work with me" data-hu="Dolgozzunk együtt">Work with me</a>
@@ -260,4 +265,3 @@
     <script src="script.js" defer></script>
   </body>
 </html>
-
