@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://batailaszlocv-umber.vercel.app/sitemaps.xml
+
