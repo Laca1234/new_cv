@@ -8,7 +8,6 @@ const languageButton = document.querySelector("#language-toggle");
 const menuButton = document.querySelector("#menu-toggle");
 const primaryNav = document.querySelector("#primary-nav");
 const navLinks = [...document.querySelectorAll(".primary-nav a")];
-const scrollProgressBar = document.querySelector("#scroll-progress-bar");
 let language = "en";
 
 function applyLanguage(nextLanguage) {
@@ -40,68 +39,8 @@ function renderSocialLinks() {
   });
 }
 
-function observeReveals() {
-  const targets = document.querySelectorAll(".reveal:not(.is-visible)");
-  if (!("IntersectionObserver" in window)) {
-    targets.forEach((target) => target.classList.add("is-visible"));
-    document.documentElement.classList.add("motion-ready");
-    return;
-  }
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.13, rootMargin: "0px 0px -24px 0px" });
-  targets.forEach((target) => observer.observe(target));
-  document.documentElement.classList.add("motion-ready");
-}
-
-function initializeScrollMotion() {
-  const driftItems = [...document.querySelectorAll("[data-scroll-drift]")];
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let frameRequested = false;
-
-  function updateScrollMotion() {
-    frameRequested = false;
-    const scrollRoot = document.scrollingElement || document.documentElement;
-    const scrollableDistance = scrollRoot.scrollHeight - window.innerHeight;
-    const progress = scrollableDistance > 0 ? scrollRoot.scrollTop / scrollableDistance : 0;
-    scrollProgressBar?.style.setProperty("transform", `scaleX(${Math.min(1, Math.max(0, progress))})`);
-    document.querySelector(".site-header")?.classList.toggle("is-scrolled", scrollRoot.scrollTop > 12);
-
-    if (reduceMotion.matches) {
-      driftItems.forEach((item) => item.style.setProperty("--scroll-drift-y", "0px"));
-      return;
-    }
-
-    const viewportCenter = window.innerHeight * 0.52;
-    driftItems.forEach((item) => {
-      const bounds = item.getBoundingClientRect();
-      if (bounds.bottom < -window.innerHeight || bounds.top > window.innerHeight * 2) {
-        item.style.setProperty("--scroll-drift-y", "0px");
-        return;
-      }
-      const depth = Number(item.dataset.scrollDrift) || 0;
-      const distanceFromCenter = viewportCenter - (bounds.top + bounds.height / 2);
-      const offset = Math.max(-28, Math.min(28, distanceFromCenter * depth));
-      item.style.setProperty("--scroll-drift-y", `${offset.toFixed(1)}px`);
-    });
-  }
-
-  function requestScrollMotion() {
-    if (!frameRequested) {
-      frameRequested = true;
-      window.requestAnimationFrame(updateScrollMotion);
-    }
-  }
-
-  window.addEventListener("scroll", requestScrollMotion, { passive: true });
-  window.addEventListener("resize", requestScrollMotion, { passive: true });
-  reduceMotion.addEventListener?.("change", requestScrollMotion);
-  requestScrollMotion();
+function initializeRevealStates() {
+  document.querySelectorAll(".reveal").forEach((target) => target.classList.add("is-visible"));
 }
 
 function initializePointerMotion() {
@@ -117,8 +56,8 @@ function initializePointerMotion() {
       const y = event.clientY - bounds.top;
       const relativeX = x / bounds.width - 0.5;
       const relativeY = y / bounds.height - 0.5;
-      card.style.setProperty("--spot-x", `${x}px`);
-      card.style.setProperty("--spot-y", `${y}px`);
+      card.style.setProperty("--spot-x", `${(x / bounds.width * 100).toFixed(1)}%`);
+      card.style.setProperty("--spot-y", `${(y / bounds.height * 100).toFixed(1)}%`);
       card.style.setProperty("--tilt-x", `${(-relativeY * 2.2).toFixed(2)}deg`);
       card.style.setProperty("--tilt-y", `${(relativeX * 2.2).toFixed(2)}deg`);
     });
@@ -134,12 +73,12 @@ function initializePointerMotion() {
       const bounds = button.getBoundingClientRect();
       const x = (event.clientX - bounds.left - bounds.width / 2) / bounds.width;
       const y = (event.clientY - bounds.top - bounds.height / 2) / bounds.height;
-      button.style.setProperty("--mag-x", `${(x * 5).toFixed(1)}px`);
-      button.style.setProperty("--mag-y", `${(y * 4).toFixed(1)}px`);
+      button.style.setProperty("--mag-x", `${(x * 0.3125).toFixed(3)}rem`);
+      button.style.setProperty("--mag-y", `${(y * 0.25).toFixed(3)}rem`);
     });
     button.addEventListener("pointerleave", () => {
-      button.style.setProperty("--mag-x", "0px");
-      button.style.setProperty("--mag-y", "0px");
+      button.style.setProperty("--mag-x", "0rem");
+      button.style.setProperty("--mag-y", "0rem");
     });
   });
 
@@ -149,12 +88,12 @@ function initializePointerMotion() {
     const bounds = hero.getBoundingClientRect();
     const offsetX = (event.clientX - bounds.left - bounds.width / 2) * -0.035;
     const offsetY = (event.clientY - bounds.top - bounds.height / 2) * -0.035;
-    hero.style.setProperty("--hero-x", `${offsetX.toFixed(1)}px`);
-    hero.style.setProperty("--hero-y", `${offsetY.toFixed(1)}px`);
+    hero.style.setProperty("--hero-x", `${(offsetX / 16).toFixed(3)}rem`);
+    hero.style.setProperty("--hero-y", `${(offsetY / 16).toFixed(3)}rem`);
   });
   hero?.addEventListener("pointerleave", () => {
-    hero.style.setProperty("--hero-x", "0px");
-    hero.style.setProperty("--hero-y", "0px");
+    hero.style.setProperty("--hero-x", "0rem");
+    hero.style.setProperty("--hero-y", "0rem");
   });
 }
 
@@ -167,8 +106,7 @@ function setMenuOpen(isOpen) {
 document.documentElement.classList.add("js");
 document.querySelector("#year").textContent = String(new Date().getFullYear());
 renderSocialLinks();
-observeReveals();
-initializeScrollMotion();
+initializeRevealStates();
 initializePointerMotion();
 
 menuButton.addEventListener("click", () => {
@@ -196,7 +134,7 @@ if ("IntersectionObserver" in window) {
         });
       }
     });
-  }, { rootMargin: "-38% 0px -55% 0px" });
+  });
   navLinks.forEach((link) => {
     const section = document.querySelector(link.hash);
     if (section) sectionObserver.observe(section);
