@@ -38,6 +38,32 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+.cursor-glow {
+  position: fixed;
+  z-index: 5;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .24s ease;
+}
+
+.cursor-glow::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: clamp(16rem, 25vw, 26rem);
+  aspect-ratio: 1;
+  transform: translate3d(var(--cursor-x, 50vw), var(--cursor-y, 50vh), 0) translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(102, 194, 224, .13) 0%, rgba(102, 194, 224, .08) 25%, rgba(102, 194, 224, .035) 48%, transparent 72%);
+  content: "";
+}
+
+.cursor-glow.is-visible {
+  opacity: 1;
+}
+
 ::selection {
   color: var(--ink);
   background: #cce5ef;
@@ -190,6 +216,7 @@ img {
   color: #173441;
   font-size: 0.6875rem;
   font-weight: 600;
+  cursor: pointer;
   transform: translate3d(var(--mag-x, 0rem), var(--mag-y, 0rem), 0);
   transition: color .25s ease, background-position .7s ease, border-color .25s ease, box-shadow .3s ease, transform .2s var(--ease);
 }
@@ -329,7 +356,35 @@ img {
   overflow: hidden;
   font-size: 0.75rem;
   font-weight: 620;
+  cursor: pointer;
   transition: transform .24s var(--ease), background .35s ease, background-position .55s ease, color .25s ease, border-color .25s ease, box-shadow .3s ease;
+}
+
+.copy-toast {
+  position: fixed;
+  z-index: 30;
+  right: var(--gutter);
+  bottom: var(--gutter);
+  max-width: calc(100vw - var(--gutter) * 2);
+  padding: 0.75rem 1rem;
+  transform: translateY(0.625rem);
+  border: 0.0625rem solid #b8dce8;
+  border-radius: 0.25rem;
+  background: rgba(255, 255, 255, .94);
+  box-shadow: 0 0.75rem 2rem rgba(38, 99, 124, .14);
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 620;
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity .2s ease, transform .2s var(--ease), visibility .2s ease;
+}
+
+.copy-toast.is-visible {
+  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
 }
 
 .button:hover,
@@ -1286,6 +1341,7 @@ a.social-link:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .cursor-glow { display: none; }
   *,
   *::before,
   *::after {

@@ -97,6 +97,47 @@ function initializePointerMotion() {
   });
 }
 
+const copiedEmail = "lbatai626@gmail.com";
+const copyToast = document.querySelector("#copy-toast");
+let copyToastTimer;
+
+async function copyEmailToClipboard() {
+  try {
+    await navigator.clipboard.writeText(copiedEmail);
+    return true;
+  } catch {
+    const temporaryInput = document.createElement("textarea");
+    temporaryInput.value = copiedEmail;
+    temporaryInput.readOnly = true;
+    temporaryInput.tabIndex = -1;
+    temporaryInput.setAttribute("aria-hidden", "true");
+    temporaryInput.style.position = "fixed";
+    temporaryInput.style.left = "-999rem";
+    temporaryInput.style.opacity = "0";
+    document.body.append(temporaryInput);
+    temporaryInput.select();
+    const copied = document.execCommand("copy");
+    temporaryInput.remove();
+    return copied;
+  }
+}
+
+document.querySelectorAll(".copy-email").forEach((button) => {
+  button.addEventListener("click", async () => {
+    let copied = false;
+    try {
+      copied = await copyEmailToClipboard();
+    } catch {
+      copied = false;
+    }
+
+    copyToast.textContent = copied ? "Email copied" : `Copy failed · ${copiedEmail}`;
+    copyToast.classList.add("is-visible");
+    window.clearTimeout(copyToastTimer);
+    copyToastTimer = window.setTimeout(() => copyToast.classList.remove("is-visible"), 2400);
+  });
+});
+
 function setMenuOpen(isOpen) {
   menuButton.setAttribute("aria-expanded", String(isOpen));
   menuButton.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
