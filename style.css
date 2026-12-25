@@ -443,9 +443,17 @@ img {
   display: flex;
   min-width: 0;
   flex-direction: column;
+  padding: 16px;
+  border: 1px solid #d7e5eb;
+  background: #fbfcfc;
   opacity: 1;
   transform: none;
-  transition: opacity .65s var(--ease), transform .65s var(--ease);
+  transition: opacity .65s var(--ease), transform .65s var(--ease), border-color .25s ease, box-shadow .25s ease;
+}
+
+.project-card:hover {
+  border-color: var(--accent-light);
+  box-shadow: 0 14px 32px rgba(38, 99, 124, .08);
 }
 
 .js .project-card:not(.is-visible),
@@ -995,7 +1003,8 @@ a.social-link:focus-visible {
   .notes-heading h2 { font-size: clamp(2.45rem, 12vw, 4.2rem); }
   .project-grid { display: block; }
   .project-card:nth-child(n) { margin-top: 0; }
-  .project-card + .project-card { margin-top: 46px; }
+  .project-card + .project-card { margin-top: 28px; }
+  .project-card { padding: 13px; }
   .project-visual img { aspect-ratio: 1.35 / 1; }
   .project-points { grid-template-columns: 1fr; }
   .service-row { grid-template-columns: minmax(0, 1fr) 22px; gap: 6px 15px; padding-block: 21px; }
